@@ -1,0 +1,38 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "preset": "The Masked Robber",
+ "params": {
+  "weapon": "none",
+  "carry": "none",
+  "animations": false,
+  "faceShapes": false,
+  "teeth": "none",
+  "tongue": false,
+  "detail": "medium",
+  "outfit": "male_casualsuit06",
+  "jacket": "none",
+  "top": "none",
+  "bottom": "none",
+  "shoes": "combat_boots",
+  "accessories": [
+   "face_mask",
+   "gloves",
+   "goggles",
+   "neck_scarf"
+  ],
+  "hair": "none",
+  "ageYears": 29,
+  "muscle": 0.55,
+  "weight": 0.45,
+  "garmentStyles": {
+   "neck_scarf": {
+    "pattern": "solid",
+    "color": "#35332a"
+   }
+  },
+  "name": "enemy_i",
+  "height": 0.52,
+  "outfitTint": "#5a5a4a"
+ }
+}

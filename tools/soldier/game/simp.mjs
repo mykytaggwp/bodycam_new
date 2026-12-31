@@ -1,0 +1,3 @@
+import { MeshoptSimplifier as S } from 'meshoptimizer'; import fs from 'fs'; await S.ready;
+const [,, f, target, err] = process.argv, b = fs.readFileSync(f), n = b.readUInt32LE(0), m = b.readUInt32LE(4), ab = b.buffer.slice(b.byteOffset + 8, b.byteOffset + b.length), P = new Float32Array(ab, 0, n * 3), N = new Float32Array(ab, n * 12, n * 3), I = new Uint32Array(ab, n * 24, m * 3), L = new Uint8Array(ab, n * 24 + m * 12, n);
+const [o, e] = S.simplifyWithAttributes(I, P, 3, N, 3, [.35, .35, .35], L, +target * 3, +err, ['LockBorder']); fs.writeFileSync(f + '.out', Buffer.from(o.buffer, o.byteOffset, o.byteLength)); console.log('meshopt', m, '->', o.length / 3, 'ошибка', e);

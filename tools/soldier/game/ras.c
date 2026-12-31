@@ -1,0 +1,4 @@
+// по развёртке: для каждого текселя номер треугольника и барицентрики, центр текселя +0.5; кромка расширяется отдельно
+#include <math.h>
+void ras(int W,int H,const float*uv,const int*T,int nt,int*id,float*bc){ for(int t=0;t<nt;t++){ float x[3],y[3]; for(int k=0;k<3;k++){ x[k]=uv[2*T[3*t+k]]*W; y[k]=uv[2*T[3*t+k]+1]*H; } float d=(x[1]-x[0])*(y[2]-y[0])-(x[2]-x[0])*(y[1]-y[0]); if(fabsf(d)<1e-9f) continue; int x0=floorf(fminf(x[0],fminf(x[1],x[2]))-1),x1=ceilf(fmaxf(x[0],fmaxf(x[1],x[2]))+1),y0=floorf(fminf(y[0],fminf(y[1],y[2]))-1),y1=ceilf(fmaxf(y[0],fmaxf(y[1],y[2]))+1); if(x0<0)x0=0; if(y0<0)y0=0; if(x1>W)x1=W; if(y1>H)y1=H;
+ for(int j=y0;j<y1;j++) for(int i=x0;i<x1;i++){ float px=i+.5f,py=j+.5f,b=((px-x[0])*(y[2]-y[0])-(x[2]-x[0])*(py-y[0]))/d,c=((x[1]-x[0])*(py-y[0])-(px-x[0])*(y[1]-y[0]))/d,a=1-b-c; float m=fminf(a,fminf(b,c)); int q=j*W+i; if(m>=-1e-5f||(id[q]<0&&m>-.02f)){ id[q]=t; bc[3*q]=a; bc[3*q+1]=b; bc[3*q+2]=c; } } } }

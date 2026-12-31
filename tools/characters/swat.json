@@ -1,0 +1,28 @@
+{
+    "kind": "ara-character",
+    "version": 1,
+    "preset": "The Soldier",
+    "params": {
+        "name": "swat",
+        "weapon": "rifle",
+        "carry": "none",
+        "animations": true,
+        "faceShapes": false,
+        "teeth": "none",
+        "tongue": false,
+        "detail": "medium",
+        "outfit": "none",
+        "top": "fatigue_shirt",
+        "bottom": "fatigue_pants",
+        "accessories": [
+            "gloves",
+            "watch"
+        ],
+        "garmentStyles": {
+            "fatigue_shirt": {
+                "pattern": "solid",
+                "color": "#23272b"
+            }
+        }
+    }
+}

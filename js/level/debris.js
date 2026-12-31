@@ -1,0 +1,24 @@
+// МЕЛКИЙ МУСОР В ДОМЕ: крошки штукатурки, чешуйки краски, осколки стекла под окнами, обрывки бумаги. Экземпляры, у каждого свой свет из проб, поэтому лампы мигают и на них.
+import * as THREE from 'three';
+import { ROOMS, OUTER, WALLS, F2, W, D } from './layout.js';
+import { MATS } from './materials_def.js';
+import { patch, TEX } from '../materials.js';
+import { mulberry } from '../util.js';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+function chunk(seed, sy) { const g = new THREE.IcosahedronGeometry(1, 0), P = g.attributes.position, q = V(); for (let i = 0; i < P.count; i++) { q.fromBufferAttribute(P, i); const k = 1 + .34 * Math.sin(q.x * 3.7 + seed) * Math.sin(q.z * 2.9 + seed * 2.1) + .15 * Math.sin(q.y * 6.1 + seed); P.setXYZ(i, q.x * k, q.y * k * sy, q.z * k * .85); } g.computeVertexNormals(); return g; }
+function flake(seed, n = 5) { // плоский неровный кусок с приподнятым краем
+  const p = [], N = [], u = [], c = []; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + .5 * Math.sin(seed + i * 2.3), r = .65 + .35 * Math.sin(seed * 3 + i * 4.7); c.push([Math.cos(a) * r, .10 + .10 * Math.sin(i * 2.1 + seed), Math.sin(a) * r]); } for (let i = 0; i < n; i++) { const A = c[i], B = c[(i + 1) % n]; p.push(0, .02, 0, ...B, ...A); N.push(0, 1, 0, B[0] * .2, 1, B[2] * .2, A[0] * .2, 1, A[2] * .2); u.push(.5, .5, B[0], B[2], A[0], A[2]); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(N), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(u), 2)); return g; }
+function stuff(name, o = {}) { const d = MATS[name], t = TEX[d.t], m = new THREE.MeshStandardMaterial({ map: t.c, normalMap: t.n, color: new THREE.Color(o.c ?? d.c), roughness: o.r ?? d.r, metalness: d.m, side: o.two ? THREE.DoubleSide : THREE.FrontSide }); m.name = 'debris_' + name; return patch(m, 'vl', { packed: true, grime: .2, tile: d.s }); }
+export function scatter(level) {
+  const R = mulberry(8181), r = (a, b) => a + (b - a) * R(), kinds = [[chunk(1, .6), stuff('rubble')], [chunk(5, .45), stuff('rubble', { c: 0xd8d2c2 })], [flake(2), stuff('paintwhite', { c: 0xb9b4a4, two: true })], [flake(7, 4), stuff('glassg', { c: 0x9fb4b0, r: .35, two: true })], [flake(4, 4), stuff('paper', { two: true })], [chunk(3, .7), stuff('brickbit')]]; let total = 0;
+  const open = [...OUTER.flatMap(o => o.open.filter(p => p.win).map(p => ({ f: o.f, x: o.side === 'W' ? .25 : o.side === 'E' ? W - .25 : p.at, z: o.side === 'N' ? .25 : o.side === 'S' ? D - .25 : p.at })))], C = new Float32Array(10);
+  for (const q of ROOMS) { if (q.noFloor) continue; const y = q.f ? F2 : 0, S = kinds.map(() => []), w = q.x1 - q.x0, h = q.z1 - q.z0, put = (k, x, z, s, t = .3) => { if (x > q.x0 + .06 && x < q.x1 - .06 && z > q.z0 + .06 && z < q.z1 - .06) S[k].push([x, y + s * (k > 1 && k < 5 ? .02 : .25) + .003, z, s, R() * 6.283, r(-t, t)]); };
+    const n = Math.round((w + h) * 2 * 15); for (let i = 0; i < n; i++) { const p = R() * (w + h) * 2, d = Math.pow(R(), 2.4) * .8 + .05, [x, z] = p < w ? [q.x0 + p, q.z0 + d] : p < w * 2 ? [q.x0 + p - w, q.z1 - d] : p < w * 2 + h ? [q.x0 + d, q.z0 + p - w * 2] : [q.x1 - d, q.z0 + p - w * 2 - h], k = R(); put(k < .42 ? 0 : k < .66 ? 1 : k < .93 ? 2 : 5, x, z, k > .66 && k < .93 ? r(.012, .045) : .005 + Math.pow(R(), 3) * .028); }
+    for (let i = 0; i < w * h * 4.5; i++) { const k = R(); put(k < .6 ? 0 : k < .92 ? 2 : 4, r(q.x0, q.x1), r(q.z0, q.z1), k < .6 ? r(.004, .012) : r(.010, .032)); }
+    for (const o of open) if (o.f === q.f) for (let i = 0; i < 26; i++) { const a = R() * 6.283, e = Math.pow(R(), 1.4) * 1.1; put(3, o.x + Math.cos(a) * e, o.z + Math.sin(a) * e, r(.008, .040), .25); }
+    const G = level.zone(q.id), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), T = new THREE.Quaternion(), Y = V(0, 1, 0), ax = V();
+    S.forEach((L, k) => { if (!L.length) return; const [g0, m] = kinds[k], g = new THREE.BufferGeometry(), n = L.length, I = new THREE.InstancedMesh(g, m, n), b = [0, 1, 2].map(() => new Uint8Array(n * 3)), c = new Uint8Array(n); for (const a in g0.attributes) g.setAttribute(a, g0.attributes[a]); g.boundingSphere = new THREE.Sphere(V(), 1.3);
+      L.forEach((e, i) => { ax.set(Math.cos(e[4] * 5), 0, Math.sin(e[4] * 5)); I.setMatrixAt(i, M.compose(V(e[0], e[1], e[2]), Q.setFromAxisAngle(Y, e[4]).premultiply(T.setFromAxisAngle(ax, e[5])), V(e[3], e[3], e[3]))); level.channels(e[0], y + .12, e[2], C); for (let j = 0; j < 9; j++) b[j / 3 | 0][i * 3 + j % 3] = C[j]; c[i] = C[9]; });
+      b.forEach((a, j) => g.setAttribute('vl' + j, new THREE.InstancedBufferAttribute(a, 3, true))); g.setAttribute('vl3', new THREE.InstancedBufferAttribute(c, 1, true)); I.computeBoundingSphere(); I.matrixAutoUpdate = false; I.receiveShadow = true; I.userData.noSun = true; G.add(I); total += n; });
+  } return total;
+}

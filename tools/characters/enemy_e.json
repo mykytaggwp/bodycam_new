@@ -1,0 +1,52 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "preset": "The Soldier",
+ "params": {
+  "weapon": "none",
+  "carry": "none",
+  "animations": false,
+  "faceShapes": false,
+  "teeth": "none",
+  "tongue": false,
+  "detail": "medium",
+  "outfit": "none",
+  "jacket": "none",
+  "top": "fatigue_shirt",
+  "bottom": "fatigue_pants",
+  "shoes": "combat_boots",
+  "accessories": [
+   "tactical_vest",
+   "beret",
+   "belt",
+   "gloves"
+  ],
+  "facialHair": "full_beard",
+  "beardColor": "#2a211b",
+  "hair": "buzz",
+  "ageYears": 44,
+  "muscle": 0.62,
+  "weight": 0.56,
+  "garmentStyles": {
+   "fatigue_shirt": {
+    "pattern": "camo",
+    "color": "#4b4d38",
+    "color2": "#2c2e22"
+   },
+   "fatigue_pants": {
+    "pattern": "camo",
+    "color": "#4b4d38",
+    "color2": "#2c2e22"
+   },
+   "tactical_vest": {
+    "pattern": "molle",
+    "color": "#2b2a25"
+   },
+   "beret": {
+    "color": "#3a1512"
+   }
+  },
+  "name": "enemy_e",
+  "height": 0.55
+ }
+}

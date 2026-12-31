@@ -1,0 +1,30 @@
+{
+    "kind": "ara-character",
+    "version": 1,
+    "preset": "The Masked Robber",
+    "params": {
+        "name": "enemy_c",
+        "weapon": "none",
+        "carry": "none",
+        "animations": true,
+        "faceShapes": false,
+        "teeth": "none",
+        "tongue": false,
+        "detail": "medium",
+        "outfit": "male_casualsuit04",
+        "top": "none",
+        "bottom": "none",
+        "jacket": "none",
+        "accessories": [
+            "face_mask",
+            "gloves",
+            "tactical_vest"
+        ],
+        "outfitTint": "#4a4a40",
+        "garmentStyles": {
+            "tactical_vest": {
+                "color": "#2c2d2b"
+            }
+        }
+    }
+}

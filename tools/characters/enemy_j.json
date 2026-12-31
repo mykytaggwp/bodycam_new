@@ -1,0 +1,32 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "preset": "The Masked Robber",
+ "params": {
+  "weapon": "none",
+  "carry": "none",
+  "animations": false,
+  "faceShapes": false,
+  "teeth": "none",
+  "tongue": false,
+  "detail": "medium",
+  "outfit": "male_worksuit01",
+  "jacket": "none",
+  "top": "none",
+  "bottom": "none",
+  "shoes": "combat_boots",
+  "accessories": [
+   "gloves"
+  ],
+  "facialHair": "mustache_stubble",
+  "beardColor": "#4a4038",
+  "hair": "short04",
+  "hairTint": "#4a4038",
+  "ageYears": 52,
+  "muscle": 0.5,
+  "weight": 0.68,
+  "outfitTint": "#6a6a58",
+  "name": "enemy_j",
+  "height": 0.42
+ }
+}

@@ -1,0 +1,9 @@
+// Сборка для публикации на хостинге, который не отдаёт .glb и .bin: node tools/pack.mjs <папка>
+// Текстуры копируются как есть, модели, данные света и звуки (их почти 300) перекладываются в текстовый JSON (base64). js/files.js читает оба варианта.
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const A = path.join(path.dirname(fileURLToPath(import.meta.url)), '../assets'), out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
+const list = []; const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : list.push(path.relative(A, p).replace(/\\/g, '/')); } }; walk(A);
+const groups = {}; let copied = 0;
+for (const f of list) { if (/\.(glb|bin|wav|mp3)$/.test(f)) { const g = f.startsWith('range') ? 'range' : f.startsWith('tower') ? 'tower' : f.startsWith('audio') ? (/^audio\/(v_|amb_)/.test(f) ? 'audio_v' : /^audio\/[a-i]/.test(f) ? 'audio_a' : 'audio_b') : f.startsWith('level') ? 'level' : /clips|swat|hostage/.test(f) ? 'chars_a' : 'chars_b'; (groups[g] ??= []).push(f); } else { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.copyFileSync(path.join(A, f), path.join(out, f)); copied++; } }
+const parts = [], lazy = []; for (const [g, fs_] of Object.entries(groups)) { const s = '{\n' + fs_.map(f => JSON.stringify(f) + ': "' + fs.readFileSync(path.join(A, f)).toString('base64') + '"').join(',\n') + '\n}\n'; fs.writeFileSync(`${out}/pack_${g}.json`, s); if (g === 'range' || g === 'tower') lazy.push({ prefix: g + '/', name: `pack_${g}.json` }); else parts.push({ name: `pack_${g}.json`, size: s.length }); }
+fs.writeFileSync(out + '/pack.json', JSON.stringify({ total: parts.reduce((s, p) => s + p.size, 0), parts, lazy })); console.log('скопировано', copied, 'упаковано', parts.map(p => p.name + ' ' + (p.size / 1e6).toFixed(1) + ' МБ').join(', '));

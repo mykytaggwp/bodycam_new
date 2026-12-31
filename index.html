@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Нагрудная камера</title>
+<meta name="claude:search" content="Тактический 3D-шутер от первого лица в браузере, снятый как запись с нагрудной камеры спецназа. Игрок зачищает заброшенное двухэтажное здание с фонарём и винтовкой, ищет террористов и не трогает заложников. Тёмная реалистичная картинка с шумом и искажением линзы. Bodycam FPS, в духе Ready or Not и Unrecord.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="osd" aria-hidden="true"><span id="rec">REC</span><span id="stamp"></span><span id="unit"></span></div>
+<ul id="keys" aria-label="Подсказки клавиш"></ul>
+<p id="sub" role="status"></p>
+<p id="hint" role="status" hidden>Мышь не захвачена. Щёлкните по экрану, чтобы управлять взглядом.</p>
+
+<p id="again2" role="status" hidden>R: сразу начать заново</p>
+
+<section id="load" class="panel"><h1>Нагрудная камера</h1><p id="ltext">Загрузка</p><div class="track"><i id="bar"></i></div></section>
+
+<section id="menu" class="panel" hidden>
+  <h1>Нагрудная камера</h1>
+  <p>Заброшенное здание, два этажа, внутри террористы и заложники. Войдите через главный вход или тихо, по лестницам и через открытые окна, и зачистите его. В заложников стрелять нельзя.</p>
+  <div class="opts" role="group" aria-label="Условия операции">
+    <label class="r">Сложность <select id="diff"><option value="easy">Новобранец</option><option value="normal" selected>Боец</option><option value="hard">Ветеран</option></select></label>
+    <label class="r">Время <select id="time"><option value="day">День</option><option value="evening">Вечер</option><option value="night" selected>Ночь</option></select></label>
+    <label class="r">Погода <select id="weather"><option value="clear" selected>Ясно</option><option value="rain">Дождь</option><option value="fog">Туман</option><option value="sand">Песчаная буря</option></select></label>
+    <label class="r">Качество графики <select id="gfx"><option value="auto" selected>Авто</option><option value="high">Высокое</option><option value="mid">Среднее</option><option value="low">Низкое</option></select></label>
+  </div>
+  <details class="note"><summary>Эффекты графики по отдельности</summary><div class="opts fxs"></div></details>
+  <button id="go">Начать операцию</button><button id="rangeb" class="alt">Полигон</button><button id="towerb" class="alt">Небоскрёб</button><button id="hqb" class="alt">Офис</button><button id="planb" class="alt">Схема башни</button><button id="editb" class="alt">Редактор карты</button><button id="gearb" class="alt">Снаряжение</button>
+  <p id="gtext" class="note"></p>
+  <div class="opts">
+    <label><input type="checkbox" id="full" checked> Полный экран</label>
+    <label><input type="checkbox" id="subs" checked> Субтитры</label>
+    <label><input type="checkbox" id="hints" checked> Подсказки клавиш</label>
+    <label class="r">Мышь <input type="range" id="sens" min="0.3" max="2.5" step="0.05" value="1"><output id="sensv">1,00</output></label>
+    <label class="r">Громкость <input type="range" id="vol" min="0" max="1.6" step="0.05" value="1"><output id="volv">100%</output></label>
+  </div>
+  <div class="keysets">
+    <div><h2>Движение</h2><dl class="keys"><div><dt>WASD</dt><dd>ходьба</dd></div><div><dt>Shift</dt><dd>быстрый шаг</dd></div><div><dt>Ctrl или C</dt><dd>присед: шаги почти не слышны</dd></div><div><dt>Shift, затем C</dt><dd>на бегу: подкат</dd></div><div><dt>Пробел</dt><dd>прыжок. У стола, дивана или ящика: перелезть</dd></div><div><dt>Q, E</dt><dd>наклон влево и вправо, можно выглянуть из-за угла</dd></div></dl></div>
+    <div><h2>Оружие</h2><dl class="keys"><div><dt>ЛКМ, ПКМ</dt><dd>огонь, прицел. У края укрытия оружие ложится на упор</dd></div><div><dt>Shift в прицеле</dt><dd>задержать дыхание</dd></div><div><dt>R</dt><dd>коротко: перезарядка или снять осечку. Удерживать: проверить магазин</dd></div><div><dt>B</dt><dd>режим огня</dd></div><div><dt>1, 2, 3</dt><dd>основное, пистолет, нож. Нож: ЛКМ режет, ПКМ колет, со спины снимает тихо</dd></div><div><dt>4</dt><dd>граната, ещё раз: следующий вид. ЛКМ дальний бросок, ПКМ ближний, бросает при отпускании</dd></div><div><dt>G</dt><dd>быстро бросить гранату: удерживать замах, отпустить</dd></div><div><dt>T</dt><dd>фонарь. Удерживать: заменить батарею</dd></div><div><dt>L</dt><dd>лазер, если установлен</dd></div></dl></div>
+    <div><h2>Действия</h2><dl class="keys"><div><dt>F</dt><dd>коротко: приоткрыть дверь, связать сдавшегося, лестница, открытое окно. Удерживать: выбить дверь</dd></div><div><dt>Z</dt><dd>у закрытой двери: камера под дверь</dd></div><div><dt>V</dt><dd>крикнуть «На пол!»</dd></div><div><dt>H</dt><dd>перевязать руку или ногу, при ранении в корпус сделать укол. Прервать: любая кнопка мыши</dd></div><div><dt>X</dt><dd>на полигоне: новые мишени</dd></div><div><dt>R после гибели</dt><dd>сразу начать заново</dd></div><div><dt>Esc</dt><dd>пауза</dd></div></dl></div>
+  </div>
+  <p class="note">Играйте в наушниках: врагов слышно за стеной. В окне сочетание Ctrl и W закрывает вкладку, поэтому лучше полный экран или присед на C.</p>
+  <details class="note"><summary>Источники</summary><p>Движок three.js (MIT). Текстуры: ambientCG, Poly Haven, Katsukagi (CC0), карты грязи Petar A. Mavrodiev (CC BY 4.0, изменены). Персонажи: MakeHuman (CC0), собраны в ara3d. Часть движений: mocap.cs.cmu.edu, база создана при поддержке NSF EIA-0196217. Кисти: WebXR Input Profiles (MIT). Звуки: Freesound, SoundBible, OpenGameArt, Kenney через CC-Sounds (CC BY-SA 4.0) и GunLib. Записи выстрелов и магазинов: DoctorBoomstick (CC BY 4.0), battlestar10, GoodSoundForYou, Mike Koenig (CC BY 3.0), MATRIXXX_ (CC BY), LeMudCrab, elliotlp (CC0). Обработаны и сведены, полный список в LICENSES.md. Голоса: синтез речи Supertonic.</p></details>
+</section>
+
+<section id="gear" class="gear" hidden aria-label="Снаряжение">
+  <h2>Снаряжение</h2>
+  <div id="gtabs" role="tablist"></div>
+  <div id="gopts"></div>
+  <aside><dl id="gstats"></dl><button id="gdone">Готово</button></aside>
+</section>
+
+<output id="fpsnow" hidden></output>
+<section id="pause" class="panel" hidden><h1>Запись приостановлена</h1><div class="opts"><label class="r">Качество графики <select id="gfx2"><option value="auto" selected>Авто</option><option value="high">Высокое</option><option value="mid">Среднее</option><option value="low">Низкое</option></select></label><label><input type="checkbox" id="fpson"> Показывать FPS</label></div><details class="note"><summary>Эффекты по отдельности</summary><div class="opts fxs"></div></details><div id="hqlight" class="opts" hidden><label class="r">Красные лампы <input type="range" data-l="red" min="0" max="3" step="0.1" value="1"></label><label class="r">Окна R2 <input type="range" data-l="winR2" min="0" max="3" step="0.1" value="1"></label><label class="r">Окна R4 <input type="range" data-l="winR4" min="0" max="3" step="0.1" value="1"></label><label class="r">Общий свет <input type="range" data-l="fill" min="0" max="3" step="0.1" value="1"></label></div><button id="resume">Продолжить</button><button id="pgear" class="alt" hidden>Снаряжение</button><button id="again" class="alt">Начать заново</button><button id="bench" class="alt" hidden>Замерить FPS</button><button id="menu1" class="alt">В меню</button><p id="fps" class="note"></p><pre id="benchout" class="note" hidden></pre></section>
+
+<section id="end" class="panel" hidden><h1 id="etitle"></h1><p id="ereason"></p><dl id="stats"></dl><button id="retry">Новая попытка (R)</button><button id="menu2" class="alt">В меню</button></section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

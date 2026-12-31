@@ -1,0 +1,31 @@
+{
+    "kind": "ara-character",
+    "version": 1,
+    "preset": "The Lab Scientist",
+    "params": {
+        "name": "hostage_m",
+        "weapon": "none",
+        "carry": "none",
+        "animations": true,
+        "faceShapes": false,
+        "teeth": "none",
+        "tongue": false,
+        "detail": "medium",
+        "gender": 1,
+        "ageYears": 45,
+        "african": 0,
+        "asian": 0,
+        "caucasian": 1,
+        "outfit": "male_casualsuit03",
+        "top": "none",
+        "bottom": "none",
+        "jacket": "none",
+        "outfitTint": "#8e979c",
+        "hair": "short02",
+        "hairTint": "#6a5a4a",
+        "facialHair": "stubble",
+        "shoes": "shoes02",
+        "accessories": [],
+        "expression": "afraid"
+    }
+}

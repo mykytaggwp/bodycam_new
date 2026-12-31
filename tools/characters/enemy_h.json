@@ -1,0 +1,46 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "preset": "The Masked Robber",
+ "params": {
+  "weapon": "none",
+  "carry": "none",
+  "animations": false,
+  "faceShapes": false,
+  "teeth": "none",
+  "tongue": false,
+  "detail": "medium",
+  "outfit": "none",
+  "jacket": "none",
+  "top": "tank_top",
+  "bottom": "cargo_pants",
+  "shoes": "combat_boots",
+  "accessories": [
+   "gloves",
+   "belt"
+  ],
+  "facialHair": "short_beard",
+  "beardColor": "#1d1712",
+  "hair": "skin_cut",
+  "ageYears": 36,
+  "muscle": 0.92,
+  "weight": 0.62,
+  "tattoos": [
+   "sleeve_r",
+   "armband_l",
+   "forearm_l"
+  ],
+  "garmentStyles": {
+   "tank_top": {
+    "color": "#2c2e2c"
+   },
+   "cargo_pants": {
+    "pattern": "camo",
+    "color": "#57513f",
+    "color2": "#38342a"
+   }
+  },
+  "name": "enemy_h",
+  "height": 0.42
+ }
+}

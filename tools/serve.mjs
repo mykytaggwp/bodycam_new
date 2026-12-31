@@ -1,0 +1,5 @@
+// Локальный сервер без зависимостей: node tools/serve.mjs [порт]
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), port = +(process.argv[2] || 8080);
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream', '.wav': 'audio/wav', '.mp3': 'audio/mpeg' };
+http.createServer((q, r) => { let p = path.normalize(path.join(root, decodeURIComponent(q.url.split('?')[0]))); if (!p.startsWith(root)) { r.writeHead(403).end(); return; } if (p.endsWith(path.sep)) p += 'index.html'; fs.readFile(p, (e, d) => e ? r.writeHead(404).end() : r.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }).end(d)); }).listen(port, '127.0.0.1', () => console.log(`Игра запущена: http://127.0.0.1:${port}`));

@@ -1,0 +1,51 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "preset": "The Soldier",
+ "params": {
+  "weapon": "none",
+  "carry": "none",
+  "animations": false,
+  "faceShapes": false,
+  "teeth": "none",
+  "tongue": false,
+  "detail": "medium",
+  "outfit": "male_worksuit01",
+  "jacket": "none",
+  "top": "none",
+  "bottom": "none",
+  "shoes": "combat_boots",
+  "accessories": [
+   "tactical_vest",
+   "helmet",
+   "face_mask",
+   "gloves",
+   "utility_belt"
+  ],
+  "hair": "none",
+  "ageYears": 31,
+  "muscle": 0.66,
+  "weight": 0.5,
+  "garmentStyles": {
+   "fatigue_shirt": {
+    "pattern": "solid",
+    "color": "#24272a"
+   },
+   "fatigue_pants": {
+    "pattern": "solid",
+    "color": "#2e3134"
+   },
+   "tactical_vest": {
+    "pattern": "solid",
+    "color": "#17191a"
+   },
+   "helmet": {
+    "pattern": "solid",
+    "color": "#24272a"
+   }
+  },
+  "name": "enemy_f",
+  "height": 0.62,
+  "outfitTint": "#3a3f42"
+ }
+}
